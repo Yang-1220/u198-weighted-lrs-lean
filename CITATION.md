@@ -1,6 +1,21 @@
-# Citation
+# How to cite this archive
 
-For the repository and its reproducibility materials, use the archive title, release tag, stable release URL, and publication date shown on the public release. Credit Yang Chen as project initiator and archive coordinator, not as the author of the mathematical proof. Use the version-specific Zenodo DOI when one is available. For the paper, use its own published metadata and cite the original 2012 and 2026 conjectures as appropriate.
+Cite the fixed [GitHub release v1.0.0](https://github.com/Yang-1220/u198-weighted-lrs-lean/releases/tag/v1.0.0) rather than the moving default branch.
 
-Suggested citation wording after release:
-*U198: The weighted Leck–Roberts–Simpson union-closure conjecture. Research and Lean reproducibility archive*. v1.0.0. Project initiated and coordinated by Yang Chen. [Public release URL or version-specific DOI].
+> *The Weighted Leck–Roberts–Simpson Union-Closure Conjecture*. Version 1.0.0. Research and Lean 4 reproducibility archive, 15 December 2026. Project initiated and coordinated by Yang Chen. GitHub: https://github.com/Yang-1220/u198-weighted-lrs-lean/releases/tag/v1.0.0
+
+This title-first citation credits Yang Chen for project initiation and research coordination, not for authorship of the mathematical proof or as a paper byline. The archive contains an AI-developed proof and Lean formalization; see [the contributions statement](CONTRIBUTIONS.md). This is a repository release, not a peer-reviewed publication. No DOI has been assigned to this release.
+
+```bibtex
+@misc{weighted-lrs-2026,
+  title        = {The Weighted Leck--Roberts--Simpson Union-Closure Conjecture},
+  year         = {2026},
+  month        = dec,
+  howpublished = {GitHub research and Lean 4 reproducibility archive, version 1.0.0},
+  url          = {https://github.com/Yang-1220/u198-weighted-lrs-lean/releases/tag/v1.0.0},
+  key          = {Weighted LRS},
+  note         = {Released 15 December 2026. Project initiated and coordinated by Yang Chen}
+}
+```
+
+For the original formulations, cite [Leck, Roberts and Simpson (2012), Conjecture 6](https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p067.pdf#page=7) and [Jafari (2026), Conjecture 1.2](https://arxiv.org/abs/2609.11358).
