@@ -1,0 +1,908 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.93in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{amsmath,amssymb}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The weighted Leck-Roberts-Simpson union-closure conjecture},
+  pdfauthor={},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The weighted Leck--Roberts--Simpson union-closure conjecture}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2.6em}
+\begin{center}
+{\large\textbf{Yang Chen} \textemdash{} Project Initiator and Research Coordinator}\par
+\vspace{0.3em}
+{\small Project contribution credit; not a paper author byline.}
+\end{center}
+\vspace{0.35em}
+\begin{abstract}
+Let a family of finite sets consist of \(m\) distinct \(k\)-sets. We prove that
+for every size cutoff at least \(k\), the number of distinct unions
+meeting or exceeding that cutoff is minimized by the first \(m\) \(k\)-sets in max-lex
+order. Finite differences yield the inequality for every nonnegative
+nondecreasing real rank weight. This settles the weighted formulation of
+Leck, Roberts, and Simpson and its layered formulation in Jafari. There
+is no restriction on the support of the input family. The proof
+transfers rank-valid shadows through a rising map, controls their excess
+at the nominal support by a graded rank bound, and pays for that excess
+by a signed colex comparison.
+\end{abstract}
+
+\section{Introduction and main
+theorem}\label{introduction-and-main-theorem}
+
+For \(m,k\ge1\), let \(A_1,\ldots,A_m\) be distinct k-element sets. Let
+\(\mathcal U\) consist of all unions of \textbf{nonempty}
+subcollections. Let \(\mathcal U^*\) be the corresponding family for the
+first m k-sets of the positive integers in max-lex order: increasing
+maximum, then increasing lexicographic order on their increasing lists.
+There is \textbf{no bound on the actual support} of the given sets.
+
+\textbf{Theorem.} For every integer \(u\ge0\), \[
+        |\mathcal U_{\ge k+u}|\ \ge\ |\mathcal U^*_{\ge k+u}|.
+\] Consequently
+\(\sum_{U\in\mathcal U}f(|U|)\ge\sum_{U\in\mathcal U^*}f(|U|)\) for
+every nonnegative nondecreasing rank weight f, by finite differences.
+The same lower bounds apply to any finite union-closed family containing
+the m generators, by inclusion. If the empty union is included on both
+sides of the generated comparison, it makes no difference.
+
+The original weighted problem is Conjecture 6 of Leck, Roberts, and
+Simpson {[}1{]}. Their two-set result settles generator rank two.
+Ranđelović {[}2{]} obtained further unweighted cases, including
+sufficiently large binomial values at fixed rank. Jafari {[}3{]}
+formulates the cutoff version as Conjecture 1.2 and proves several
+parameter ranges. Jafari also notes that all size cutoffs together are
+equivalent to nonnegative nondecreasing weights. Here the full cutoff
+range is treated simultaneously, not merely the cardinality of the
+closure or a family on a smallest possible ground set. For the
+finite-ground version in {[}1{]}, the prefix fits the ground because all
+sets whose maximum is at most the ground size come first. When the
+number of generators is zero both closures are empty; when the rank is
+zero both generator families coincide, since the empty set is the only
+set of that rank.
+
+The proof uses Reimer's rising operation {[}4{]}, colex shadow estimates
+of Kruskal and Katona {[}5, 6{]}, and finite-dimensional exterior
+algebra. Understanding colex shadows is distinct from choosing the
+minimizing family in max-lex. For example, the seven-triple families in
+{[}1{]} distinguish those orders: their closures have 13 and 12 sets,
+respectively. The binomial unweighted case also has a public formal
+proof in the Left to Solve repository {[}7{]}; that result is not used
+as a premise below.
+
+If \(m=1\) or \(k=1\) equality is immediate for generated families.
+Henceforth take \(m,k\ge2\) and set \[
+ n=\min\{N:\tbinom Nk\ge m\},\qquad d=n-k\ge1,\qquad p=k-1\ge1,
+ \qquad Q=\binom nk-m<\binom{n-1}p.
+\] It is enough to consider \(0\le u\le d\). All binomial coefficients
+outside the usual rank range are zero. Equation numbers are local to
+each section.
+
+\textbf{Proof plan.} Rising turns each input generator into a disjoint
+hitting partner. Shadows of the partner antichain bound actual large
+unions, not just all unions. An exterior-power derivative controls how
+many small partners may coexist. We retain \textbf{one layer above}
+nominal dimension d instead of assuming the generators stay independent
+in dimension n.~Its entire graded shadow pays for the excess in a signed
+comparison of colex prefixes. An auxiliary packing lemma with a finite
+reserve makes that comparison simultaneous for all rank cutoffs.
+
+\section{Colex, cliques and shadows}\label{colex-cliques-and-shadows}
+
+For positive rank b number the b-subsets of the positive integers in
+colex order from one (the largest element in a symmetric difference
+belongs to the later set). Write \(C_b(x)\) for the initial segment of x
+sets and \(T_b(x)\) for the next set, where \(x\ge0\) is an integer. Use
+\[
+ \partial_b x=|\text{immediate lower shadow of }C_b(x)|,\qquad
+ \sigma_b x=|\{S\in C_b(x):1\notin S\}|.
+\] In particular \(\partial_1 x=1\) if \(x>0\), and
+\(\sigma_1 x=(x-1)_+\). Deleting the sets containing 1 and subtracting
+one from every remaining entry leaves the initial segment of size
+\(\sigma_b x\).
+
+Write \(G_b(x)\) for the number of \((b+1)\)-sets all of whose b-subsets
+belong to \(C_b(x)\). This subscript denotes the \textbf{input} rank.
+Those larger sets are exactly the initial segment having their largest b
+entries in \(C_b(x)\): comparison is by those entries first, then by the
+smallest entry. Thus \[
+ G_b(x+1)-G_b(x)=\min T_b(x)-1,\qquad
+ G_b(x)=\sum_{c\ge1}\sigma_b^c(x),                                    \tag{1}
+\] where the exponent means iteration. The latter identity counts sets
+avoiding each initial interval \([c]\). The immediate shadow of a
+nonempty colex initial segment consists precisely of all sets up through
+the largest immediate subset of its last member. Indeed each smaller
+candidate avoiding 1 is the largest immediate subset of its extension by
+1, and a candidate containing 1 is contained in some member no later
+than the last: take its extension by the smallest missing label, the
+colex-first extension. To see the latter general assertion, the map
+taking a set to its extension by the smallest missing label is
+nondecreasing in colex: for \(U<V\) with largest difference x, both
+extensions agree above x unless V already contains all of \([x]\), in
+which case its extension is later than or equal to the extension of U.
+When both extensions agree above x and U gains x, U already contains
+\([x-1]\), so V, of the same size, has only one hole in \([x]\) and both
+extensions agree. Applying this to the largest immediate subset of the
+last member suffices. This also proves
+\(G_b(x)=\max\{y:\partial_{b+1}y\le x\}\).
+
+Given \(X\ge0\) of rank \(p\ge2\), define \[
+          D=\partial_p(X+1)-1.
+\] The next \((p-1)\)-set \(T_{p-1}(D)\) is the set of the largest
+\(p-1\) entries in \(T_p(X)\). Hence \[
+ X=G_{p-1}(D)+a,\qquad
+ a=\min T_p(X)-1,\qquad
+ 0\le a<\min T_{p-1}(D)-1.                                           \tag{2}
+\] Two deletion identities, valid at every rank b, will be used. First,
+\[
+                    x-\sigma_b x\le\partial_b(\sigma_b x+1).         \tag{3}
+\] Indeed let W be the next set avoiding 1 after the initial x sets. Any
+earlier set through 1, after removing 1, is no later than the largest
+\((b-1)\)-subset of W. That largest subset ends the shadow of the first
+\(\sigma_b x+1\) sets avoiding 1 (identified by relabeling). At \(b=1\)
+the inequality is direct. Second, if \(y=G_b(x)+a\), where \(a=0\) or
+\(0<a<\min T_b(x)-1\), then \[
+ \sigma_{b+1} y=G_b(\sigma_b x)+(a-1)_+,\qquad
+ y-\sigma_{b+1} y=\sigma_b x+\mathbf1_{\{a>0\}} .                    \tag{4}
+\] Indeed among the first \(G_b(x)\) larger sets, one through 1 occurs
+for each predecessor b-set avoiding 1. The larger sets avoiding 1 form
+the clique lift of the b-sets avoiding 1 after relabeling. The a
+additional larger sets, if any, have the same largest b entries
+\(T_b(x)\), and their new first entries are \(1,\ldots,a\). When
+\(a=0\), the very next larger set always contains 1, even if the next
+b-set has no extension by a smaller element.
+
+Put \(\rho_b(x)=x-\sigma_b x\); for counts define \(\rho_b^{[c]}(x)\) by
+c successive applications, decreasing the input rank by one at each
+step. This counts sets containing every label in \([c]\); it vanishes
+for \(c>b\). Likewise \(G_b^{[c]}\) iterates with increasing rank.
+Brackets with superscript zero mean the identity. Write \(K_{b,j}(x)\)
+for the size of the j-shadow of \(C_b(x)\), including \(K_{b,b}(x)=x\)
+and values zero at \(j<0\). Rank zero admits only the empty segment or
+the singleton consisting of the empty set. The preceding facts give \[
+ \sigma_b z=\max\{x:x+\partial_b x\le z\},\qquad
+ \partial_b z=\rho_b z+\partial_{b-1}(\rho_b z)
+\] with \(\partial_0=0\). For the first equality, up through the x-th
+set avoiding 1, the through-1 sets are exactly 1 prefixed to the shadow
+of those x avoiding sets, relabeled: necessity follows by comparing with
+the largest immediate subset of the x-th set, sufficiency by prefixing 1
+to each immediate subset. The second equality splits the shadow on 1,
+observing that the residual through-1 segment covers the avoiding
+shadow.
+
+\textbf{Kruskal--Katona, immediate form.} The immediate shadow of any x
+distinct b-sets has at least \(\partial_b x\) members. Here is a proof
+to fix dependencies. Work on a finite ordered support, inducting on its
+size; rank one or empty families are immediate. Among families of the
+given size choose one minimizing shadow and then minimizing the sum of
+colex indices. At each label, replace its absent and present sections
+(with label erased) by colex prefixes of their sizes. The absent part of
+the old shadow was the union of the absent section's shadow with the
+present section, and the present part was the present section's shadow.
+By induction neither new shadow size can increase since the new union is
+of nested prefixes. Relative orders within sections are unchanged by
+erasing the label, so both sections were already initial by the second
+minimization. Thus any omitted set preceding a selected set must be its
+complement, since a shared coordinate value would put the pair in a
+common section. If such an inversion exists there is just one: every
+later selected set or earlier omitted set must be that same complement,
+and there cannot be a set strictly between the two. The support then has
+size \(2b\); the omitted set avoids the last label and the selected one
+contains it, so the family is all b-sets on the first \(2b-1\) labels
+with the last one replaced by the first b-set containing label \(2b\).
+Its shadow contains the full \((b-1)\)-layer on those \(2b-1\) labels,
+since each such set had b extensions and \(b\ge2\). It therefore does no
+better than the colex prefix. This proves the assertion.
+
+Iterating gives the lower bound \(K_{b,j}(x)\) at every allowed rank.
+Disjoint supports give subadditivity of each shadow count, and hence
+superadditivity of \(G_b\) and \(\sigma_b\) by the inverse formulas. We
+also need that \(\partial_{b+1}x\ge\partial_b x\). This follows by
+induction on x: for \(x>1\) split a minimizing \((b+1)\)-family at a
+label occurring in some but not all rows. With s absent and t present,
+its shadow has at least \(\partial_{b+1}s+\partial_b t\ge\partial_b x\),
+by induction and subadditivity. At one or zero it is immediate.
+Consequently \(G_{b+1}(x)\le G_b(x)\).
+
+Complementation reverses colex on a fixed N-label ground. In particular
+\[
+ G_b\left(\binom Nb-z\right)=\binom N{b+1}-\partial_{N-b} z
+            \quad(1\le b<N,\ 0\le z\le\tbinom Nb).
+\] The missing cliques are exactly complements of the shadow of the
+complementary z sets. Therefore any increment \(G_b(v)-G_b(v-w)\), with
+\(0\le w\le v\le\binom Nb\), is at most \(\partial_{N-b}w\) by
+subadditivity.
+
+For a clique of rank \(b+j\), it suffices that its largest b entries
+form a member of the initial segment. Thus \[
+ G_b^{[j]}(z)=\sum_{S\in C_b(z)}\binom{\min S-1}{j},\quad
+ \sigma_{b+j}G_b^{[j]}(z)=G_b^{[j]}(\sigma_b z),\quad
+ G_b^{[j]}(z)=G_b^{[j]}(\sigma_b z)+G_b^{[j-1]}(\sigma_b z)\quad(j\ge1).
+\] The latter two identities split the cliques on 1. Dually, put
+\(\ell(S)=\max\{c:[c]\subseteq S\}\). Then \[
+ K_{b,b-u}(z)=\sum_{S\in C_b(z)}\binom{\ell(S)}u.
+\] Indeed the first extension of a smaller set to rank b adds the
+smallest missing labels. It is S precisely when the newly added labels
+are among the first \(\ell(S)\) of S. In particular
+\(\sum_{c\ge1}\rho_b^{[c]}(z)=\partial_b z\).
+
+\section{Finite packing with a shadow
+reserve}\label{finite-packing-with-a-shadow-reserve}
+
+The variables in this section are local to the numerical lemma.
+
+Keep the input-rank convention
+\(G_b(x)=\max\{z:\partial_{b+1}z\le x\}\), and write \(\sigma_b x\) for
+the number of sets avoiding 1 among the first x colex b-sets. Write
+\(\rho_b x=x-\sigma_b x\); use \(\partial_0=0\). All binomial
+coefficients outside \(0\le j\le N\) are zero.
+
+\textbf{Finite packing.} Suppose
+\(N\ge p\ge1,\ q=N-p,\ 0\le v\le\binom Nq\), all integral. Take
+\(X_0=Y\ge0,\ X_{i+1}=G_{p+i}(X_i)\). Let nonnegative integers
+\(\delta_i\) satisfy \[
+  F_i=X_i+\delta_i\le\binom N{p+i},\qquad
+                \sum_i\delta_i\le\partial_p(Y+1)-1+v .
+\] Then \[
+  \boxed{\qquad
+   \sum_{i\ge0}\big[G_{p+i}(F_i)-X_{i+1}\big]
+                      \le Y+\partial_q v .\qquad}                    \tag{1}
+\]
+
+The same holds for the following marked version. Explicitly
+\(X_{-1}=D\ge0\) at \(p\ge2\), and \(D=0\) at \(p=1\). Take h marked
+positions with \(a_0>\cdots>a_{h-1}\ge0\), all other \(a_i=0\). The list
+can be empty. At \(p\ge2\), require either \(a_0=0\) or
+\(0<a_0<\min T_{p-1}(D)-1\), where \(T_b(x)\) is the next colex b-set
+after x predecessors. Put \[
+ X_0=G_{p-1}(D)+a_0,\qquad X_{i+1}=G_{p+i}(X_i)+a_{i+1}
+\] with \(G_0(0)=0\) by convention here only. A positive offset at any
+step is strictly smaller than the number of smaller labels available to
+extend the previous next set: at the first such step this is the initial
+assumption (or the singleton formula); thereafter the next set begins at
+\(a_i+1\) after offset \(a_i>0\), and the following positive offset is
+strictly smaller than \(a_i\). A zero offset gives a next set beginning
+at 1 by §2 (4). Retain the same caps on \(F_i\), and require \[
+         \delta_i\ge{\bf1}_{\{i<h\}},\qquad
+                          \sum_i\delta_i\le D+h+v.                   \tag{2}
+\] Then (1) holds with \(Y=X_0\) and the marked \(X_{i+1}\).
+Equivalently \[
+ \sum_i [G_{p+i}(F_i)-G_{p+i}(X_i)]
+         \le G_{p-1}(D)+\sum_i a_i+\partial_q v.                     \tag{3}
+\]
+
+The initial assertion follows: if \(Y=\binom Np\), all \(X_i\) fill
+their layers and there is no increment. Otherwise for \(p\ge2\) take
+\(D=\partial_p(Y+1)-1\) and \(a_0=Y-G_{p-1}(D)\) as in §2 (2); for
+\(p=1\) take \(D=0,\ a_0=Y\). Mark just position zero. If
+\(\delta_0=0\), increase it to one, allowed by the strict ambient room
+and the extra marker budget. If it is already positive do not change it.
+Monotonicity gives the original conclusion from the marked one.
+
+\subsection{Reserve splitting}\label{reserve-splitting}
+
+For \(q\ge1\), put \(v_0=\sigma_q v,\ v_1=\rho_q v\). Then \[
+ v_0\le\binom{N-1}q,\quad v_1\le\binom{N-1}{q-1},\qquad
+             \partial_q v_0\le v_1,\qquad
+             \partial_q v=v_1+\partial_{q-1}v_1.                   \tag{4}
+\] Indeed through-1 sets, with the 1 deleted and the remaining entries
+relabeled, form the initial segment containing the immediate shadow of
+all the avoiding sets. This gives exactly the part of the overall shadow
+missing 1, and the other part is the shadow of that segment with 1
+prefixed. At \(q=1\) the last term is zero and the statements hold also
+at \(v=0\).
+
+Induct on N for the marked statement. If \(q=0\) all clique gains vanish
+by the caps and (3) holds. Otherwise all \(F_i\) are contained in
+\([N]\) at their respective ranks. Write \[
+ X_i'=\sigma_{p+i}X_i,\quad
+ r_i=\sigma_{p+i}F_i-X_i',\quad t_i=\delta_i-r_i,\quad
+ g=\#\{i:a_i>0\}.
+\] Use \(W=\sigma_{p-1}D\) for \(p\ge2\), and \(W=0\) for \(p=1\). We
+claim \[
+                         \sum_i r_i\le W+g+v_1 .                    \tag{5}
+\] Once proved, the same-rank marked state after deletion has root W, g
+markers with offsets \((a_i-1)_+\), and expenditures \(r_i\). Indeed
+this follows at \(p\ge2\) from §2 (4), because the new initial offset,
+if positive, decreases by one, as does the first label of the next set
+at the preceding rank when relabeled after avoiding 1; at \(p=1\) the
+initial value becomes \((a_0-1)_+\), and the subsequent recurrences
+follow by the same deletion identity. Each positive original offset has
+a marked successor avoiding 1, so \(r_i\ge1\) on the new marks. Its cap
+is \(\binom{N-1}{p+i}\) by deletion and relabeling. By (5), (2) holds
+with reserve \(v_1\) in ambient \(N-1\).
+
+By §2 (1), \(G_b(x)=\sigma_b x+G_b(\sigma_b x)\). Thus the left side of
+(3) is \(\sum_i r_i\) plus its same-rank counterpart in the smaller
+ambient. Use induction and (5) to get \[
+ W+g+v_1+G_{p-1}(W)+\sum_i(a_i-1)_+
+                         +\partial_{q-1}v_1
+  =G_{p-1}(D)+\sum_i a_i+\partial_qv ,
+\] by (4), including \(p=1\) with zero W. It remains to prove (5).
+
+\subsection{\texorpdfstring{Deletion claim at
+\(p=1\)}{Deletion claim at p=1}}\label{deletion-claim-at-p1}
+
+Here \(q=N-1\ge1\), and \(0\le v\le N\). The first \(N-1\) colex
+\((N-1)\)-sets in \([N]\) all contain 1, as is seen by complementing to
+singletons in reverse order. Consequently \(v_1=\min(v,N-1)\).
+
+Of the h mandatory first increments, exactly g avoid 1. Indeed the
+marked successor at rank \(i+1\), for \(0\le i<h\), is \[
+                             \{a_i+1,\ldots,a_0+1\},                \tag{6}
+\] where the entries run over the \textbf{offset list}, not all integers
+between its ends. This follows by successively extending the next set
+using a smaller entry; there are \(a_{i-1}\) possible new entries at
+step i and \(a_i<a_{i-1}\). At rank one the claim is immediate. Thus for
+\(v<N\), the bound of g plus at most v further increments proves (5).
+
+If \(v=N\), a violation requires all N discretionary increments to avoid
+1. If there are no markers, every first increment starts at 1,
+impossible. Otherwise an unmarked layer cannot be used for this purpose,
+since its first new set contains 1 by the zero-offset rule of §2 (4).
+The marked rank one can take at most \(N-a_0-1\) additional avoiding
+sets after its mandatory increment. Each marked rank \(i+1>1\) can take
+at most \(a_{i-1}-a_i-1\) such consecutive additional avoiding sets: the
+smallest entry can increase at most to \(a_{i-1}\) with the other
+entries unchanged, and the first set of any next nonempty block starts
+at 1. Summing the allowances telescopes to \(N-a_{h-1}-h\le N-1\). This
+excludes the violation.
+
+\subsection{\texorpdfstring{Deletion claim at
+\(p\ge2\)}{Deletion claim at p\textbackslash ge2}}\label{deletion-claim-at-pge2}
+
+Assume (5) fails. By integrality and (2), \[
+                         \sum_i t_i\le D-W+h-g-1+v_0 .
+\] Use the rank-down state in ambient \(N-1\) and rank \(p-1\): take
+\(Z_0=W,\ Z_{i+1}=X_i'\). Put \[
+ D'=\partial_{p-1}(W+1)-1,\qquad b=W-G_{p-2}(D')
+\] with the same zero convention at \(p=2\). In particular
+\(D'\ge D-W-1\) by §2 (3). Mark \(g+1\) positions with offsets
+\(b,a_0-1,\ldots,a_{g-1}-1\). These are admissible by §2 (2): if
+\(g>0\), the next \((p-1)\)-set at D avoids 1, and
+\(b=\min T_{p-1}(D)-2\ge a_0\); if g is zero only b is required.
+
+Use \[
+ \epsilon_i=t_i+\mathbf1_{\{i<g\}}
+              +\mathbf1_{\{i=g,\ t_g=0\}} .
+\] If \(h=g+1\), the terminal zero marker has \(t_g\ge1\) so the last
+indicator vanishes. Thus all marks are paid, and
+\(\sum_i\epsilon_i\le D-W+g+v_0\le D'+g+1+v_0\). Crucially, the
+expenditures obey the finite caps. Before the last indicator, \[
+           Z_i+t_i+\mathbf1_{\{i<g\}}=F_i-\sigma_{p+i}F_i
+                                      \le\binom{N-1}{p+i-1}.
+\] To add that last unit when \(g>0\), the successor at \(X_{g-1}\)
+avoids 1 because its offset is positive, and it lies inside \([N]\)
+because the mandatory increment fits. Consequently
+\(Z_g=X'_{g-1}<\binom{N-1}{p+g-1}\). When \(g=0\), a saturated
+\(W=\binom{N-1}{p-1}\) would imply \(X_0=G_{p-1}(D)\ge\binom Np\): for
+this many avoiding sets one must reach the last \((p-1)\)-set of
+\([N]\), which avoids 1. Then every \(X_i\) fills its layer, all
+expenditures vanish, and (5) cannot fail. Thus the extra unit fits in
+this case too.
+
+Finally every newly counted avoiding set has all its immediate subsets
+represented by through-1 sets, by prefixing 1. Hence \[
+          r_i\le G_{p+i-1}(Z_i+\epsilon_i)-Z_{i+1}.
+\] Apply the marked induction hypothesis (1) one rank down with reserve
+\(v_0\), which fits \(\binom{N-1}q\). Summing gives
+\(\sum_i r_i\le W+\partial_qv_0\le W+v_1\) by (4), a contradiction. This
+proves (5) and the finite packing lemma. \(\square\)
+
+\section{Ballot shadows and
+flattening}\label{ballot-shadows-and-flattening}
+
+For a positive integer b and integer \(n\ge0\), let \(\partial_b n\)
+denote the size of the immediate shadow of the first n b-sets in colex
+order. This is the KK minimum. The shadow remains colex-initial; the
+function is nondecreasing and subadditive by using minimizing families
+on disjoint supports. We claim that, for \(b\ge1\), \[
+           x> y=\partial_{b+1} x
+       \quad\Longrightarrow\quad
+           \partial_b(x-y)\le y-\partial_b y.                         \tag{1}
+\] In particular taking positive parts before and after the signed
+difference gives a nonexpansive estimate under lowering one shadow
+level.
+
+Here are preparatory facts. Write \(D_i(N)=\binom Ni-\binom N{i-1}\) and
+\(C_i=\binom{2i}{i}/(i+1)\) (Catalan). For \(N\ge2i-1\), \(D_i(N)\)
+counts the ballot i-sets \(a_1<\cdots<a_i\) in \([N]\), meaning
+\(a_j\ge2j\) at every j. Indeed the bad paths with i chosen positions
+are bijective with all paths having \(i-1\) chosen positions by
+interchanging chosen with unchosen through the first prefix with one
+more chosen than unchosen. Every latter path has a prefix of excess one
+in the opposite direction because its final excess of unchosen is
+positive. Subsets of ballot sets are ballot. Consequently \[
+             \partial_b D_b(N)\le D_{b-1}(N)
+             \qquad(N\ge 2b-1),                                     \tag{2}
+\] where \(D_0(N)=1\). The minimum of \(D_i(N)\) over \(N\ge i\) is at
+least \(-C_{i-1}\): by Pascal the difference at N is \(D_{i-1}(N)\),
+negative below \(2i-3\), zero there and positive above, and
+\(D_i(2i-2)=-C_{i-1}\). For \(i=1\) the assertion follows separately
+from \(D_1(N)=N-1\). Hence at any integer \(u\ge0\) and \(b\ge2\), \[
+            \partial_{b-1}u-u\le\sum_{i=1}^{b-1}C_{i-1}
+                                      \le C_{b+1}.                    \tag{3}
+\] Indeed use the usual greedy binomial expansion of u with at most one
+term \(\binom{N_i}{i}\) for each \(1\le i\le b-1\). KK replaces each
+lower index i by \(i-1\) in its shadow. The last estimate follows from
+\(C_1=C_0=1,\ C_{a+1}/C_a=(4a+2)/(a+2)\ge2\) for \(a\ge1\).
+
+For \(N\ge2b+1\), the useful strengthened bound on a complete block is
+\[
+        \partial_b D_{b+1}(N)\le D_b(N)-C_{b+1}.                     \tag{4}
+\] At \(N=2b+1\), \(D_{b+1}(N)=0,\ D_b(N)=C_{b+1}\). The induction to
+\(N+1\) follows by Pascal, subadditivity and (2).
+
+\textbf{Proof of (1).} For \(b=1\), \(y\ge2\) as x is positive and the
+shadow of one pair has two vertices; \(1\le y-1\) suffices. Induct on b
+for \(b\ge2\). Write \[
+ x=\binom N{b+1}+p,\quad 0\le p<\binom Nb;\qquad
+ y=\binom Nb+u,\quad u=\partial_b p;\qquad
+ \partial_b y=\binom N{b-1}+v,\quad v=\partial_{b-1}u.
+\] The decomposition follows by splitting the colex segment at label
+\(N+1\), including when u fills the entire child block. Necessarily
+\(N\ge2b+1\), since otherwise the initial x sets all lie in \([2b+1]\),
+where immediate shadow size is at least x by counting incidences. Also
+\(p-u\le D_b(N)\): each b-set of the p child sets on \([N]\) has b
+immediate subsets, each belonging to at most \(N-b+1\) of the sets. Thus
+\(p-u\le p(1-b/(N-b+1))\le D_b(N)\).
+
+If \(p\le u\), then \(x-y\le D_{b+1}(N)\). Now (4) and (3) give \[
+ \partial_b(x-y)\le D_b(N)-C_{b+1}\le D_b(N)+u-v=y-\partial_b y .
+\] If \(p>u\), take the first \(D_{b+1}(N)\) b-sets in colex, and add
+\(p-u\) distinct b-sets consisting of a fresh label and the first
+\(p-u\) colex \((b-1)\)-sets. The parts of their shadow missing the
+fresh label form two initial segments, the first of size at most
+\(D_b(N)\) by (4), the second also by the preceding incidence estimate.
+Their union therefore has at most \(D_b(N)\) members. The part
+containing the fresh label has size \(\partial_{b-1}(p-u)\le u-v\) by
+induction. The constructed family has \(x-y\) members. Apply KK to
+obtain (1). \(\square\)
+
+\subsection{Simultaneous domination of every rank
+cutoff}\label{simultaneous-domination-of-every-rank-cutoff}
+
+Use \(K_{b,j}(s)\) for the j-shadow of the first s b-sets (its
+cardinality), zero at negative j. Let
+\(S_{b,u}(s)=\sum_{j=0}^{b-u} K_{b,j}(s)\) at a nonnegative integer
+cutoff shift u. For \(x\ge0,\ y=\partial_{b+1}x\) we have \[
+          S_{b,u}((x-y)_+)\le K_{b+1,b+1-u}(x).                      \tag{5}
+\] For \(x>y\) and \(u\le b\), put \(v=x-y,\ x_h=K_{b+1,b+1-h}(x)\).
+Repeated application of (1), including its trivial positive-part version
+when the input difference is nonpositive, gives
+\(K_{b,b-h}(v)\le(x_h-x_{h+1})_+\) for \(0\le h\le b\). While the left
+side is positive the right side must be positive. In fact v is nonzero
+here so all the relevant shadows are nonempty. The sum from \(h=u\) to b
+telescopes to \(x_u-x_{b+1}\le x_u\). Other cases are trivial.
+
+Suppose \(h_j\) is the number of antichain partners of size j, all
+positive sizes and at most B. Define \[
+        t_B=h_B,\qquad t_j=h_j+\partial_{j+1}t_{j+1}
+                    \quad(1\le j<B),\qquad
+        C_u(h)=\sum_{j=1}^B K_{j,j-u}(t_j)
+\] with the extra term \(1\) if \(u=0\) and any partner exists. These
+count the compressed u-step shadow: each layer \(t_j\) is the KK lower
+bound for j-subsets of any partner, because distinct partners cannot
+contain one another. Its u-step lower shadow counts rank \(j-u\) sets
+lying at least u below some partner; for u zero the empty subset also
+occurs. These layer sizes are attained by constructing each layer
+colex-initial and adjoining the next \(h_j\) sets after the previous
+immediate shadow as new facets. Under the simultaneous incidence
+property established in §5 below, each counted set supplies a distinct
+union of size at least \(k+u\). In particular this applies to the rising
+partners.
+
+\textbf{Flattening lemma.} Replacing every size \(b+1=B>1\) partner by a
+size b partner at the level of counts does not increase \(C_u(h)\),
+simultaneously for all u. This assertion only compares the numerical
+lower bounds and does not presume an actual geometric operation on the
+underlying witnesses.
+
+Indeed the old top contribution is \(K_{b+1,b+1-u}(x)\) for
+\(x=h_{b+1}\). The next compressed layer changes by \(x-y\),
+\(y=\partial_{b+1}x\). If this difference is nonpositive all lower
+counts only decrease. Otherwise, by subadditivity of successive shadows,
+the total increase at ranks b and below is at most \(S_{b,u}(x-y)\); the
+rank-zero base term for u zero is unchanged. Inequality (5) pays it in
+full.
+
+\section{Rising on the generator
+family}\label{rising-on-the-generator-family}
+
+Return to the setting of §1 and take V to be the union of all
+generators. Process each label once, replacing every current row X
+lacking that label x by \(X+x\) when that extension is absent. The step
+is injective, makes the x-direction upper-closed, and preserves
+upper-closure in earlier directions: the presence indicators in the two
+x-sections become the intersection and union, preserving their
+monotonicities. The current family stays union-closed. If an image pair
+has x in its union the needed union is the x-lift of the previous union;
+otherwise both rows had their x-lifts present so the previous union also
+had its x-lift present and stayed. Likewise stability under joining each
+original row persists: if that join contains x after the step it is the
+lift of the old join, and if not, the current row stayed because it had
+its x-lift, so its old join also had its x-lift and stayed.
+
+Write \(Y_U\) for the final endpoint of U. Any original row contained in
+\(Y_U\) is contained in U: the step first making a new containment by
+adding x would have joined to exactly the missing extension,
+contradicting stability. Thus \(B_i=V\mathbin{\backslash} Y_{A_i}\) is
+disjoint from its own generator but meets all other generators by
+incomparability. Endpoint complements form a downset, so assign \(U_Z\)
+by \(V\mathbin{\backslash} Y_{U_Z}=Z\). For \(Z\subseteq B_i\), we have
+\(Y_{A_i}\subseteq Y_{U_Z}\), hence \(A_i\subseteq U_Z\). Throughout
+rising these trajectories are comparable in the same direction, since
+processed coordinates are the final ones and unprocessed coordinates the
+original ones. If the upper trajectory moves at x, the lower one moves
+too: it too lacks x and a present x-extension would force the upper
+extension by current union closure. Thus
+\(Y_{U_Z}\mathbin{\backslash} Y_{A_i}=B_i\mathbin{\backslash} Z\) was
+already present in \(U_Z\). This proves
+\(A_i\dot\cup(B_i\mathbin{\backslash} Z)\subseteq U_Z\) simultaneously
+for every incident i.
+
+In particular no partner is empty and no partner contains another, since
+each generator hits every other partner but misses its own. Write
+\(h_j\) for the number of size-j partners. The lower bound from §4
+applies by summing the u-step shadows over partner-subset layers; each
+distinct subset counted gives a distinct generated union of size at
+least \(k+u\). Flatten all levels higher than \(d+1\) into \(d+1\),
+using §4 repeatedly. Keep the same letters \(h_j\) for these new counts
+and put \[
+ a=h_{d+1},\quad h_0=0,\qquad e_{d+1}=a,\quad
+ e_j=h_j+\partial_{j+1}e_{j+1}\quad(0\le j\le d).
+\] Then \(e_0=1\) and \[
+                     |\mathcal U_{\ge k+u}|
+                  \ge\sum_{j=u}^{d+1}K_{j,j-u}(e_j).                  \tag{1}
+\] No new geometric realization after flattening is assumed.
+
+\section{Dimension capacities before the overflow
+layer}\label{dimension-capacities-before-the-overflow-layer}
+
+Write \(L_j=\sum_{i\le j}h_i\), \(c_j=\binom{k+j}k\). Define \[
+         D_0=0,\qquad
+         D_{j+1}=D_j+\partial_k D_j+h_{j+1}\quad(0\le j<d).
+\] We claim \(D_j\le c_j\) for all \(0\le j\le d\). These are the
+original counts up through d; the higher partner count a does not
+appear.
+
+Let \(R_j\) be the generic dimension spanned by the generator k-wedges
+after sending the ground labels to generic real vectors in dimension
+\(k+j\). We use only multilinearity, alternating signs, and the basis of
+the k-th exterior power indexed by k-subsets of an ordered basis.
+Generic means that each of the finitely many ranks is maximal and each
+set of at most \(k+j\) distinct label vectors is independent,
+simultaneously possible because nonzero polynomial minors are
+nonvanishing on dense open sets. In particular \(R_0=1\). At dimension
+\(k+j\), the wedges of generators with partner size at most j are
+independent modulo all the others: wedging with the partner wedge tests
+that generator alone, since the others have a repeated label with the
+partner, whereas the tested wedge survives.
+
+For \(1\le j<d\), take the span W of the generator wedges with partner
+size above j in dimension \(k+j+1\). Project along a generic line to
+dimension \(k+j\). The ranks before and after projection are
+\(R_{j+1}-L_j\) and \(R_j-L_j\). One can choose both the initial vectors
+and the projection generically as all maximal rank conditions and the
+independence conditions are simultaneously open dense: a full-rank
+projection permits arbitrary projected vectors by lifting them. In
+particular \(z=R_{j+1}-R_j\) is the kernel dimension on W. We show \[
+                       \partial_{j+1}z\le R_j-L_j .                   \tag{1}
+\]
+
+Split the initial space as \(U\oplus\mathbb Re\) with e spanning the
+kernel line. Near the chosen projection vary it as \(P_w(u+te)=u-tw\)
+with \(w\in U\), acting on exterior powers by applying it to each
+factor. Its rank on W is constant near zero by maximality and a
+nonvanishing minor. Each kernel vector \(e\wedge b\in W\),
+\(b\in\Lambda^{k-1}U\), extends to a differentiable family of kernel
+vectors in W, by solving a full-rank minor for the pivot coefficients
+with the others fixed. Differentiating the identity of vanishing under
+projection in direction \(v\in U\) gives \(v\wedge b\in P_0(W)\), since
+the derivative of the kernel vector itself projects there. The possible
+b form a z-dimensional space. Take an echelon basis with distinct
+leading \((k-1)\)-subsets of a basis of U under colex. Wedging each with
+any unused basis direction gives the enlarged leading set, since terms
+containing that direction vanish and order on the remaining sets is
+preserved. Distinct enlarged leading sets supply independent projected
+vectors. Complementing in the \(k+j\) positions, those sets correspond
+to the immediate shadow of z distinct \((j+1)\)-sets. Section 2 gives
+(1).
+
+Now \(R_j-L_j\le c_j-D_j\) by induction. For \(j=0,1\) this follows from
+the dimension bound. Given the bound at \(j\ge1\), (1) gives \[
+ R_{j+1}-R_j\le G_j(c_j-D_j)=\binom{k+j}{j+1}-\partial_k D_j
+\] by complementation. Subtraction of \(h_{j+1}\) gives the induction
+step. Since \(R_j\ge L_j\), the claim follows. This argument never
+assumes \(R_d=m\).
+
+\section{Signed prefixes: using one extra
+layer}\label{signed-prefixes-using-one-extra-layer}
+
+If \(a\ge\binom n{d+1}\), then \(e_d\ge\binom nd\) and every layer below
+it is at least complete, so §5 (1) already bounds the count by the whole
+upper tail on n points, which suffices. Hence assume
+\(a<\binom n{d+1}\). For \(i=0,\dots,d-1\) put \[
+ x_i=\binom n{k+i}-e_{d-i}.
+\] Retain the initial string of these terms stopping just
+\textbf{before} the first negative value. Once a layer exceeds the full
+n-label layer, every lower layer is at least complete by shadow
+monotonicity. Thus a prefix can be empty and all excluded terms require
+no deficit allowance.
+
+For \(-1\le i\le d-1\) define \[
+ s_i=Q-(D_{d-i-1}-L_{d-i-1}),\qquad
+ B_i^+=(s_i)_+,\qquad B_i^-=(-s_i)_+ .
+\] These scalar symbols \(B_i^\pm\) are unrelated to the hitting sets in
+§5. We have \[
+ s_{-1}=\binom nk-D_d-a\ge-a,\qquad s_{d-1}=Q,\qquad
+ s_i-s_{i-1}=\partial_k D_{d-i-1}\ge0\quad(i\ge0).
+\] In particular \(0\le B_i^-\le a,\ 0\le B_i^+\le Q\). A negative
+\(s_i\) is permitted; excluding it would reintroduce a support
+restriction. For retained prefixes, complementation and telescoping give
+\[
+ \begin{split}
+ x_0&=Q+L_{d-1}+a-\partial_{d+1}a,\\
+ x_{i+1}&=G_{k+i}(x_i)-h_{d-i-1},\\
+ \sum_{r=0}^i x_r
+     &=s_i+D_{d-i-1}+a-\partial_{d+1}a+
+                                          \sum_{r<i}G_{k+r}(x_r).
+ \end{split}                                                        \tag{1}
+\] Indeed the last line uses \(Q+L_{d-i-1}=s_i+D_{d-i-1}\).
+
+We prove simultaneously for every retained prefix and all integers
+\(c\ge0\) that \[
+ \boxed{\displaystyle
+ \sum_{r=0}^i \sigma_{k+r}^{\,c}(x_r)
+   \le \sum_{j=0}^{i+1}G_p^{[j]}(\sigma_p^{\,c} B_i^+)
+       +\rho_{d+1}^{[c]}(a)-\rho_{d+1}^{[c]}(B_i^-).}                 \tag{2}
+\] Here the superscript c on \(\sigma\) is ordinary iteration at a fixed
+rank. The signed correction on the right is a \textbf{difference of two
+through-prefix counts}, not the through-prefix count of their
+difference. Use outer induction on i and inner induction on c.
+
+\subsection{\texorpdfstring{Base \(c=0\)}{Base c=0}}\label{base-c0}
+
+For \(i>0\) sum (2) for \(i-1\) over all positive c, using the
+identities of §2: \[
+ \sum_{r<i}G_{k+r}(x_r)\le
+       \sum_{j=1}^{i+1}G_p^{[j]}(B_{i-1}^+)
+                           +\partial_{d+1}a-\partial_{d+1}B_{i-1}^- .
+                                                                    \tag{3}
+\] For \(i=0\) the same inequality with zero left side holds by
+nonnegativity, since \(B_{-1}^-\le a\).
+
+Set \(z=s_i-s_{i-1}=\partial_k D_{d-i-1}\); it satisfies
+\(z\le\binom np\) by §6. By the inverse definition
+\(D_{d-i-1}\le G_p(z)\). We claim \[
+ D_{d-i-1}+G_p(B_{i-1}^+)
+                   \le G_p(B_i^+)+\partial_{d+1}B_{i-1}^- .          \tag{4}
+\] If \(s_{i-1}\ge0\), use superadditivity of \(G_p\). Otherwise
+\(B_{i-1}^+=0\) and \(0\le z-B_i^+\le B_{i-1}^-\). The increment bound
+of §2 with ambient n then gives \[
+           G_p(z)-G_p(B_i^+)\le\partial_{n-p}(z-B_i^+)
+                                \le\partial_{d+1}B_{i-1}^-.
+\] This proves (4). Insert (3) and (4) into (1), use monotonicity for
+the terms with \(j\ge2\) and write \(s_i=B_i^+-B_i^-\); this is
+precisely (2) at zero.
+
+\subsection{\texorpdfstring{Deletion step
+\(c\ge1\)}{Deletion step c\textbackslash ge1}}\label{deletion-step-cge1}
+
+For \(c>d\) the left side vanishes by support, so assume
+\(1\le c\le d\). Suppose (2) fails at c.~Put \[
+ \begin{gathered}
+ Y^-=\sigma_p^{\,c-1}B_i^+,\quad Y=\sigma_p Y^-,\quad
+ Y_r=G_p^{[r]}Y,\quad y_r=\sigma_{k+r}^{\,c}x_r\quad(0\le r\le i),\\
+ N=n-c+1,\quad q=N-p=d+2-c,\\
+ w=\rho_{d+1}^{[c-1]}a,\qquad w'=\rho_{d+1}^{[c-1]}B_i^-,
+ \qquad v=\sigma_q w-\sigma_q w',\qquad A=\rho_q w-\rho_q w'.
+ \end{gathered}
+\] Thus \(0\le w'\le w\le\binom Nq\), by fixing \(c-1\) initial labels
+in \([n]\), and \(0\le v\le\binom Nq\). The correction at c is A; the
+correction at \(c-1\) is \(A+v\).
+
+The preceding prefix at this same c and monotonicity of the two terms of
+(2) with i imply \(y_i>Y_{i+1}\); for \(i=0\) this follows directly from
+the failure. By (1) and commutation, \(y_{r+1}\le G_{k+r}(y_r)\), so
+backwards \(y_r>Y_{r+1}\) for every \(r\le i\). Set \[
+            \delta_r=\partial_{p+1+r}(y_r)-Y_r>0
+           \quad(0\le r\le i),\qquad \delta_r=0\quad(r>i).
+\] Passing from \(c-1\) to c, the left side drops by at least
+\(\sum_{r=0}^i(Y_r+\delta_r)\) since each through-1 section covers the
+shadow of its avoiding section. The right side drops by exactly
+\(Y^--Y+\sum_{r=0}^iY_r+v\) by the splitting identity of §2. Using the
+comparison at \(c-1\) and the strict failure at c we obtain \[
+                    \sum_r\delta_r<Y^--Y+v.                          \tag{5}
+\]
+
+If \(s_i\ge0\), we have \(w'=0,\ v=\sigma_q w,\ A=\rho_q w\). Thus
+\(\partial_q v\le A\). By §2 (3), (5) gives the budget of finite
+packing, §3 (1). The caps hold:
+\(Y_r+\delta_r=\partial_{p+1+r}y_r\le\binom{N-1}{p+r}\) for \(r\le i\)
+since each \(y_r\) uses only \(n-c=N-1\) labels after deletion. All
+\(Y_r\) by themselves fit, as \(Y\le\binom{n-1-c}p\) follows from
+\(B_i^+\le Q<\binom{n-1}p\), and clique lifts preserve support. Applying
+the packing lemma gives \[
+ \sum_{r=0}^i(y_r-Y_{r+1})
+     \le\sum_{r\ge0}[G_{p+r}(Y_r+\delta_r)-Y_{r+1}]
+     \le Y+\partial_q v\le Y+A.
+\] This contradicts the assumed failure.
+
+If \(s_i<0\), then \(Y^-=Y=0\) and (5) gives \(\sum\delta_r<v\). The
+q-sets of colex indices \(w'+1,\ldots,w\) in \([N]\) have v members
+avoiding 1 and A members through 1. Their complements form a colex
+interval of p-sets of length \(A+v\), with A members avoiding 1. By
+superadditivity of \(\sigma_p\), any interval has at least as many
+avoiding sets as the initial interval of the same length. Thus
+\(A\ge\sigma_p(A+v)\), giving \(v\le\partial_p(A+1)\) by the inverse
+formula of §2. Consequently \[
+          \sum_{r=0}^i y_r
+     \le\sum_{r=0}^i G_{p+r}(\delta_r)
+     \le G_p\!\left(\sum_r\delta_r\right)
+     \le A.
+\] The middle step uses rank monotonicity and superadditivity; the last
+follows from \(\sum\delta_r<v\le\partial_p(A+1)\le\partial_{p+1}(A+1)\).
+This is again a contradiction. This proves (2) in every case.
+
+\section{Recovering the actual weighted
+counts}\label{recovering-the-actual-weighted-counts}
+
+Apply (2) at the last retained prefix. Increase \(B_i^+\) to Q, discard
+the subtracted term and extend the j sum to all \(j\ge0\). This also
+holds with an empty left side when there was no retained prefix. At
+\(u=0\) use \(c=0\). At \(u\ge1\) sum the inequalities for \(c\ge1\)
+with coefficients \(\binom{c-1}{u-1}\). Indeed
+\(\binom tu=\sum_{c=1}^t\binom{c-1}{u-1}\), and §2 computes these
+moments via minimum elements and initial runs respectively. In both
+cases we obtain \[
+       \sum_{i\ {\rm retained}}G_{k+i}^{[u]}(x_i)
+              \le \sum_{j\ge u}G_p^{[j]}(Q)+K_{d+1,d+1-u}(a).         \tag{1}
+\] All sums are finite since the underlying initial segments have finite
+support. For \(j=d-i\ge u\), the deficit
+\(\binom n{j-u}-K_{j,j-u}(e_j)\) equals \(G_{k+i}^{[u]}(x_i)\) at
+retained i by complementation: a missing subset requires all its
+j-supersets to be missing. Other deficits are nonpositive; the rank-zero
+base is complete. Therefore the final term in (1) cancels exactly
+against the extra layer of §5 (1), leaving \[
+           |\mathcal U_{\ge k+u}|
+               \ge \sum_{j=k+u}^n\binom nj-\sum_{j\ge u}G_{k-1}^{[j]}Q .
+\]
+
+This is the model value. All k-sets on \([n-1]\) are generators in the
+model, so all old sets of size at least k are generated. The absent
+model k-sets in \([n]\) consist of n joined to the final Q lexicographic
+\((k-1)\)-sets, which after reversing labels form the first Q colex
+sets. A set containing n of size \(k+j\) fails to be generated exactly
+when every \((k-1)\)-subset of its trace in \([n-1]\) belongs to that
+missing family: any present one supplies n, and a trace of size at least
+k can be generated using old sets, while if the trace has size \(k-1\),
+the present generator consisting of the trace together with \(n\) is
+already the entire desired set. Thus exactly \(G_{k-1}^{[j]}Q\) sets of
+this size are missing. The desired comparison follows. \(\square\)
+
+The proof uses neither a generic full-rank assumption at the smallest
+dimension nor a restriction on the ambient rank, generator
+intersections, or actual number of ground elements. This extremal count
+comparison does not supply a witness for Frankl's general majority
+conjecture.
+
+\section{Formal verification and
+disclosure}\label{formal-verification-and-disclosure}
+
+A private companion development for Lean 4.36.0 checks the all-cutoff
+assertion, the equivalence between list representations and distinct
+nonempty-subfamily unions, and exact max-lex initiality. Its file
+\texttt{LRS.lean} exposes \texttt{U198.lrs\_tail} for arbitrary finite
+union-closed recipients, and an abstract ordered-additive weight
+theorem. The companion \texttt{OrderedReal.lean}, using Mathlib v4.36.0,
+supplies an actual real-weight instance, a finite-ground statement with
+weights indexed by \(0,\ldots,n\), and the zero-rank and zero-count
+branches. The kernel proof uses rational interpolation for its
+rank-transfer step in place of the exterior-power presentation in
+Section 6; it is not a line-by-line transcription of that argument.
+
+\section*{Research contributions and disclosure}
+Yang Chen initiated and coordinated the research project and requested
+independent verification of the result. The mathematical derivation,
+Lean formalization, and manuscript drafting were produced by AI research
+agents. Independent reviews by other AI agents and clean Lean
+recompilation were used as technical checks. This does not constitute
+human peer review. No independent human derivation or verification is
+claimed.
+
+\enlargethispage{2\baselineskip}
+\section{References}\label{references}
+
+{[}1{]} U. Leck, I. T. Roberts, and J. Simpson,
+\href{https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p067.pdf}{Minimizing
+the weight of the union-closure of families of two-sets},
+\emph{Australasian Journal of Combinatorics} 52 (2012), 67--73.
+
+{[}2{]} Ž. Ranđelović, \href{https://doi.org/10.37236/13702}{Minimizing
+the Number of Unions}, \emph{Electronic Journal of Combinatorics} 33(1)
+(2026), P1.47. See also
+\href{https://arxiv.org/abs/2306.04115}{arXiv:2306.04115}.
+
+{[}3{]} A. Jafari, \href{https://arxiv.org/abs/2609.11358}{On
+union-closed families with prescribed number of \(k\)-sets},
+arXiv:2609.11358v1 (2026).
+
+{[}4{]} D. Reimer, \href{https://doi.org/10.1017/S0963548302005230}{An
+average set size theorem}, \emph{Combinatorics, Probability and
+Computing} 12 (2003), 89--93.
+
+{[}5{]} J. B. Kruskal, The number of simplices in a complex, in
+\emph{Mathematical Optimization Techniques}, University of California
+Press, 1963, 251--278.
+
+{[}6{]} G. O. H. Katona, A theorem of finite sets, in \emph{Theory of
+Graphs}, Academic Press, 1968, 187--207.
+
+{[}7{]} deetilya, \href{https://lefttosolve.com/p/mo-75585}{formal proof
+for the binomial-count total and equality statement of MO \#75585}, Left
+to Solve, December 2026. This result does not assert all cutoffs for
+arbitrary generator counts.
+
+\end{document}
