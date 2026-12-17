@@ -4,6 +4,8 @@ Cite the fixed [GitHub release v1.0.0](https://github.com/Yang-1220/u198-weighte
 
 > *The Weighted Leck–Roberts–Simpson Union-Closure Conjecture*. Version 1.0.0. Research and Lean 4 reproducibility archive, 15 December 2026. Project initiated and coordinated by Yang Chen. GitHub: https://github.com/Yang-1220/u198-weighted-lrs-lean/releases/tag/v1.0.0
 
+Companion alphaXiv paper: Yang Chen, *The weighted Leck–Roberts–Simpson union-closure conjecture*, alphaXiv:2612.weighted-union-closure-conjecture, https://www.alphaxiv.org/abs/2612.weighted-union-closure-conjecture
+
 This title-first citation credits Yang Chen for project initiation and research coordination, not for authorship of the mathematical proof or as a paper byline. The archive contains an AI-developed proof and Lean formalization; see [the contributions statement](CONTRIBUTIONS.md). This is a repository release, not a peer-reviewed publication. No DOI has been assigned to this release.
 
 ```bibtex
