@@ -2,6 +2,8 @@
 
 **alphaXiv:** [2612.weighted-union-closure-conjecture](https://www.alphaxiv.org/abs/2612.weighted-union-closure-conjecture)
 
+**Paper DOI:** [10.83249/vn6y-ea83](https://doi.org/10.83249/vn6y-ea83) (DataCite; companion alphaXiv preprint)
+
 This Lean 4 formal proof and reproducibility archive covers the **weighted union-closure conjecture** of [Leck, Roberts and Simpson (2012), Conjecture 6](https://ajc.maths.uq.edu.au/pdf/52/ajc_v52_p067.pdf#page=7), and [Jafari (2026), Conjecture 1.2](https://arxiv.org/abs/2609.11358). For a given number of distinct sets of size `k`, the initial segment in max-lex order minimizes the total weight of its union-closure for every nonnegative, nondecreasing real weight that depends only on set size. Threshold weights give Jafari's bound on the number of unions at or above each size cutoff. There is no fixed-height or support-size restriction.
 
 ## Release and citation
